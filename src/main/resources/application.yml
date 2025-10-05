@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: best-route-finder
+
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+# Route Optimization Configuration
+route:
+  optimization:
+    average-speed-kmh: 20
+    # Solver selection: 
+    # - greedy: Simple pick-deliver-pick-deliver (default, interview-friendly)
+    # - smart-batch: Intelligent batching for better optimization
+    solver: greedy
+
+logging:
+  level:
+    com.delivery: INFO
+    org.springframework: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+# Springdoc OpenAPI configuration
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
